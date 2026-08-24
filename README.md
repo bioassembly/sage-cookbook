@@ -70,8 +70,9 @@ sage-cookbook/
 │       └── opencode-config.md ← annotated reference of every config choice
 ├── reference/                 ← canonical copies of everything installed
 │   ├── opencode.template.json ← sanitized config (__UNSLOTH_API_KEY__ placeholder)
+│   ├── AGENTS.md              ← global agent protocol, seeded into ~/.config/opencode
 │   ├── agents/                ← reviewer, bioinformatician, skeptic subagents
-│   ├── commands/              ← /gpu, /doctor, /review commands
+│   ├── commands/              ← /gpu, /doctor, /review, /red-team commands
 │   └── skills/                ← 11 skills + REGISTRY.md
 └── scripts/
     ├── install-lsps.sh        ← idempotent language-server installer

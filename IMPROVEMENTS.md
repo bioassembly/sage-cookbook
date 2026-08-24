@@ -52,6 +52,29 @@ Why these two first: they target *correctness*, the axis where local 27Bs are we
 - **Plugin hooks (.ts)** — powerful but unvetted code running inside every session; documented as an option, not installed by default.
 - **TDD-enforcement skill** — RED-GREEN-REFACTOR assumes a test suite; most of this workstation's work is pipelines/config/docs where it doesn't apply. Revisit if tested software becomes the norm.
 
+---
+
+## 2026-08-25 — Harness audit pass: routing, thinking mode, portability
+
+### Added
+
+| Change | What it fixes |
+|---|---|
+| `/red-team` command | The `skeptic` subagent existed but nothing routed to it — a 27B won't spontaneously invoke an agent it was never pointed at. Now one keystroke pre-build; `agentic-coding` also routes destructive refactors through it. |
+| `qwen3.8-27b-thinking` model entry; `plan` + `skeptic` run on it | Thinking mode was globally off. Deeper reasoning goes where latency is acceptable (planning, red-teaming). `reviewer` stays non-thinking until the model id is verified against the server — review must not silently break. A/B per evaluation.md before extending. |
+| `reference/AGENTS.md` + seed-on-install | The always-on global protocol (skill protocol, self-improvement loop, hard rules) existed only as an unversioned live file. Now in `reference/`, installed **seed-if-absent** so a user-tuned live AGENTS.md is never clobbered; backed up either way. |
+| Worked examples in `agentic-coding`, `token-efficiency` | Skills were rules-heavy, example-light; small models imitate examples better than they follow rules. |
+
+### Portability / privacy
+
+- Removed all personal-identity references from agents, config, docs, and the pdf skill — public repo now.
+- `MEMORY_FILE_PATH` no longer hardcodes a home directory: template carries `__MEMORY_PATH__`, substituted by `activate.sh` (default `~/.config/opencode/memory.json`, override via `MEMORY_PATH=<path>`).
+
+### Deliberately NOT changed
+
+- `limit.context: 262144` and always-on playwright kept as-is (owner decision).
+- Reviewer not moved to thinking mode yet — gated on the experiment above.
+
 ## Promotion rule for future additions
 
 An addition is "done" when: (a) it survived 7 days of real work, (b) it didn't measurably increase context pressure (`/compact` frequency unchanged), and (c) you can say in one sentence what failure it prevents. Record the verdict here.

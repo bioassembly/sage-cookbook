@@ -8,7 +8,7 @@ Subcommands:
   verify    pixel-diff two PDFs per page + residual identifier scan
 
 Deps: pymupdf, numpy, PIL; tesseract for reletter auto-detection.
-Assumes ASCII strings (all IGF report PDFs are).
+Assumes ASCII strings in the target PDF text.
 """
 import argparse
 import os

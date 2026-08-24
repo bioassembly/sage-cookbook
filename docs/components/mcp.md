@@ -44,7 +44,7 @@ Config lives in [`reference/opencode.template.json`](../reference/opencode.templ
 ## memory
 
 - **Type:** local, `npx -y @modelcontextprotocol/server-memory`
-- **Storage:** `MEMORY_FILE_PATH` points at a JSON knowledge graph (entities + observations + relations). In the reference deployment it lives beside the harness so it is versionable and portable.
+- **Storage:** `MEMORY_FILE_PATH` points at a JSON knowledge graph (entities + observations + relations). The installer defaults it to `~/.config/opencode/memory.json`; override with `MEMORY_PATH=<path> ./scripts/activate.sh` to keep it beside a versioned harness instead.
 - **Use when:** facts that must survive restarts — project layout, decisions, credentials locations (names only, never values), user preferences.
 
 ---

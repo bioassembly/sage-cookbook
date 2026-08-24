@@ -15,6 +15,11 @@ The context window is the scarcest resource. Every token spent on noise is one n
 4. **context7 MCP** for library APIs instead of reading vendored docs or guessing.
 5. **Full-file read** only after 1-4 fail or for files <100 lines.
 
+Example shapes:
+
+- Bad: read `src/auth/service.ts` (1800 lines) to find where tokens refresh.
+- Good: `grep -rn "refresh" src/auth/` → hit at `service.ts:412` → read with offset 395, limit 40. ~50 tokens instead of ~15k.
+
 ## Output hygiene
 
 - Tool output is capped (200 lines / 16 KB) by config; if a command legitimately needs more, pipe through `grep -A5 -B2`, `head -50`, or `wc -l` first to scope it.

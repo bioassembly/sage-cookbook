@@ -5,8 +5,8 @@ Annotated walkthrough of [`reference/opencode.template.json`](../reference/openc
 ## Model & provider
 
 ```jsonc
-"model": "workplace-ai/qwen3-27b",        // primary agent model
-"small_model": "workplace-ai/qwen3-27b",  // title/summary calls → same local server
+"model": "workplace-ai/qwen3.8-27b",        // primary agent model
+"small_model": "workplace-ai/qwen3.8-27b",  // title/summary calls → same local server
 ```
 
 Routing `small_model` to the same endpoint keeps auxiliary calls on localhost: no external latency, no data leaving the machine.
@@ -16,13 +16,15 @@ Routing `small_model` to the same endpoint keeps auxiliary calls on localhost: n
   "npm": "@ai-sdk/openai-compatible",     // generic OpenAI-compatible client
   "options.baseURL": "http://localhost:8888/v1",   // Studio proxy (or :8080 direct)
   "options.apiKey": "__UNSLOTH_API_KEY__",          // substituted at install time
-  "models.qwen3-27b": {
+  "models.qwen3.8-27b": {
     "tool_call": true,                    // REQUIRED for agent tool loops
     "reasoning": false,                   // thinking mode off; see sampling note
     "limit": { "context": 262144, "output": 8192 }
   }
 }
 ```
+
+> The model id here is a label, not a lookup: llama-server serves whatever single model is loaded and ignores the `model` request field. Ids are kept Qwen3.8-branded for readability; the real served alias is `unsloth/Qwen3.8-27B-GGUF` (`ps aux | grep llama-server` → `--alias`).
 
 > `limit.context` must be ≤ the server's real `n_ctx` (`curl -s http://127.0.0.1:<port>/props | jq '.default_generation_settings.n_ctx'`). An inflated value causes silent truncation — the classic "model forgot my AGENTS.md" bug.
 

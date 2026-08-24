@@ -1,6 +1,6 @@
 # Agents & Sampling
 
-opencode ships two built-in agents (`build` = edit-capable, `plan` = read-only planning). This harness retunes both and adds two subagents. Definitions live in [`reference/agents/`](../reference/agents/) and the `"agent"` block of [`reference/opencode.template.json`](../reference/opencode.template.json).
+opencode ships two built-in agents (`build` = edit-capable, `plan` = read-only planning). This harness retunes both and adds three subagents. Definitions live in [`reference/agents/`](../reference/agents/) and the `"agent"` block of [`reference/opencode.template.json`](../reference/opencode.template.json).
 
 ## Roster
 
@@ -15,6 +15,10 @@ opencode ships two built-in agents (`build` = edit-capable, `plan` = read-only p
 ## Why per-agent sampling
 
 Tool-calling needs determinism (malformed JSON breaks the loop); planning benefits from diversity. One global temperature serves neither. If you enable Qwen3.8 thinking mode, raise `build` to ~0.6/0.95 (Qwen3.8-recommended) — the current values assume it is off.
+
+## Thinking-mode rollout (experimental)
+
+`plan` and `skeptic` run on the `qwen3.8-27b-thinking` model entry (`reasoning: true`) — slower, deeper reasoning where latency is acceptable. `reviewer` deliberately stays on the non-thinking entry until the experiment validates the model id against your server: if the id isn't served, reviews would break, and review is the agent you least want silently down. Verify with `curl -s http://localhost:8888/v1/models`, A/B per [evaluation.md](../evaluation.md), then extend or revert.
 
 ## The reviewer pattern
 

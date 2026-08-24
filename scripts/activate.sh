@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Install the staged harness from reference/ into ~/.config/opencode (global scope).
 # - Backs up existing config + agents/commands/skills to a timestamped dir
-# - Substitutes __UNSLOTH_API_KEY__ with --key argument or the existing live key
+# - Substitutes __UNSLOTH_API_KEY__ and __MEMORY_PATH__ (env MEMORY_PATH overrides)
 # - Copies reference/{opencode.template.json,agents,commands,skills} into place
+# - Seeds reference/AGENTS.md only if no live AGENTS.md exists (never clobbers it)
 # Idempotent. Rollback path is printed at the end.
 set -euo pipefail
 
@@ -12,6 +13,7 @@ DST="$HOME/.config/opencode"
 TS="$(date +%Y%m%d-%H%M%S)"
 BACKUP="$DST/backup-$TS"
 KEY=""
+MEMORY_PATH="${MEMORY_PATH:-$DST/memory.json}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -30,13 +32,17 @@ fi
 if [[ -f "$DST/opencode.json" ]]; then
   mkdir -p "$BACKUP"
   cp "$DST/opencode.json" "$BACKUP/"
+  [[ -f "$DST/AGENTS.md" ]] && cp "$DST/AGENTS.md" "$BACKUP/"
   for d in agent agents command commands skill skills; do
     [ -d "$DST/$d" ] && cp -r "$DST/$d" "$BACKUP/"
   done
   echo "Backup: $BACKUP"
 fi
 
-jq --arg key "$KEY" 'walk(if type == "string" and . == "__UNSLOTH_API_KEY__" then $key else . end)' \
+jq --arg key "$KEY" --arg mem "$MEMORY_PATH" \
+  'walk(if type == "string" and . == "__UNSLOTH_API_KEY__" then $key
+        elif type == "string" and . == "__MEMORY_PATH__" then $mem
+        else . end)' \
   "$SRC/opencode.template.json" > "$DST/opencode.json"
 
 for pair in "agents:agent" "commands:command" "skills:skills"; do
@@ -55,6 +61,12 @@ for pair in "agents:agent" "commands:command" "skills:skills"; do
       ;;
   esac
 done
+
+# Global instructions: seed only — a user-tuned live AGENTS.md is never overwritten.
+if [[ -f "$SRC/AGENTS.md" && ! -f "$DST/AGENTS.md" ]]; then
+  cp "$SRC/AGENTS.md" "$DST/AGENTS.md"
+  echo "Seeded $DST/AGENTS.md"
+fi
 
 jq empty "$DST/opencode.json" && echo "Config JSON valid."
 chmod 700 "$DST" 2>/dev/null || true
