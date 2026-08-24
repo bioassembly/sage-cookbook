@@ -1,0 +1,122 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "workplace-ai/qwen3-27b",
+  "small_model": "workplace-ai/qwen3-27b",
+  "share": "disabled",
+  "lsp": true,
+  "provider": {
+    "workplace-ai": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "WHITE COMPUTER AI QWEN",
+      "options": {
+        "baseURL": "http://localhost:8888/v1",
+        "apiKey": "__UNSLOTH_API_KEY__"
+      },
+      "models": {
+        "qwen3-27b": {
+          "name": "Qwen 3.6 Local",
+          "tool_call": true,
+          "temperature": true,
+          "reasoning": false,
+          "limit": {
+            "context": 262144,
+            "output": 8192
+          }
+        }
+      }
+    }
+  },
+  "agent": {
+    "build": {
+      "temperature": 0.3,
+      "top_p": 0.85
+    },
+    "plan": {
+      "temperature": 0.4,
+      "top_p": 0.9
+    },
+    "reviewer": {
+      "description": "Read-only code review. Use proactively after multi-file edits or before committing.",
+      "mode": "subagent",
+      "temperature": 0.2,
+      "top_p": 0.8,
+      "color": "warning",
+      "permission": {
+        "edit": "deny",
+        "bash": {
+          "*": "ask"
+        }
+      }
+    },
+    "bioinformatician": {
+      "description": "Nextflow/Quarto/bioinformatics tasks on the IGF stack (conda envs, nf-core conventions). Use for pipelines, reports, HPC jobs.",
+      "mode": "subagent",
+      "temperature": 0.3,
+      "top_p": 0.85
+    }
+  },
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true,
+      "timeout": 20000
+    },
+    "sequential-thinking": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking@2026.7.4"
+      ],
+      "enabled": true,
+      "timeout": 15000
+    },
+    "playwright": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@0.0.79"
+      ],
+      "enabled": true,
+      "environment": {
+        "PLAYWRIGHT_NO_SANDBOX": "1"
+      }
+    },
+    "fetch": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "mcp-server-fetch"
+      ],
+      "enabled": true
+    },
+    "memory": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-memory@2026.7.4"
+      ],
+      "enabled": true,
+      "environment": {
+        "MEMORY_FILE_PATH": "/home/igf-admin/Documents/shiddharta/AI_Playground/harness/memory.json"
+      }
+    }
+  },
+  "tool_output": {
+    "max_lines": 200,
+    "max_bytes": 16384
+  },
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "tail_turns": 12
+  },
+  "permission": {
+    "skill": {
+      "*": "allow"
+    }
+  }
+}

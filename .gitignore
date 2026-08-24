@@ -1,0 +1,15 @@
+# Secrets — never commit real keys
+*.local.json
+opencode.json
+**/opencode.json
+.env*
+
+# Runtime artifacts
+node_modules/
+backup-*/
+memory.json
+*.log
+
+# OS noise
+.DS_Store
+Thumbs.db

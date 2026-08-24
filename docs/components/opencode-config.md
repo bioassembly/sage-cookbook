@@ -1,0 +1,77 @@
+# opencode Config Reference
+
+Annotated walkthrough of [`reference/opencode.template.json`](../reference/opencode.template.json). Every non-obvious key explained with its rationale. This config is tuned for a **local 27B-class model on 24 GB VRAM** — the guiding constraint is that context is the scarcest resource.
+
+## Model & provider
+
+```jsonc
+"model": "workplace-ai/qwen3-27b",        // primary agent model
+"small_model": "workplace-ai/qwen3-27b",  // title/summary calls → same local server
+```
+
+Routing `small_model` to the same endpoint keeps auxiliary calls on localhost: no external latency, no data leaving the machine.
+
+```jsonc
+"provider.workplace-ai": {
+  "npm": "@ai-sdk/openai-compatible",     // generic OpenAI-compatible client
+  "options.baseURL": "http://localhost:8888/v1",   // Studio proxy (or :8080 direct)
+  "options.apiKey": "__UNSLOTH_API_KEY__",          // substituted at install time
+  "models.qwen3-27b": {
+    "tool_call": true,                    // REQUIRED for agent tool loops
+    "reasoning": false,                   // thinking mode off; see sampling note
+    "limit": { "context": 262144, "output": 8192 }
+  }
+}
+```
+
+> `limit.context` must be ≤ the server's real `n_ctx` (`curl -s http://127.0.0.1:<port>/props | jq '.default_generation_settings.n_ctx'`). An inflated value causes silent truncation — the classic "model forgot my AGENTS.md" bug.
+
+## Context discipline
+
+```jsonc
+"tool_output": { "max_lines": 200, "max_bytes": 16384 }
+```
+
+Caps every tool result. Uncapped dumps were silently consuming the window until instructions fell out of context.
+
+```jsonc
+"compaction": { "auto": true, "prune": true, "tail_turns": 12 }
+```
+
+Auto-compaction with **prune**: old tool results are dropped, not summarized (summarizing spends tokens to lose fidelity). Recent 12 turns always kept verbatim.
+
+```jsonc
+"share": "disabled"
+```
+
+No session data uploaded anywhere.
+
+## Sampling
+
+Per-agent values — see [agents.md](agents.md). Summary: build 0.3/0.85 · plan 0.4/0.9 · reviewer 0.2/0.8. Deterministic enough for tool-call JSON, loose enough to avoid repetition loops.
+
+## Permissions
+
+```jsonc
+"permission": { "skill": { "*": "allow" } }
+```
+
+Skills load freely (they are local markdown); destructive actions remain governed by per-agent permission blocks (e.g., reviewer's `edit: deny`).
+
+## MCP
+
+Five servers under `"mcp"` — full breakdown in [mcp.md](mcp.md).
+
+## LSP
+
+`"lsp": true` — auto-attach language servers by file type. Inventory in [lsp.md](lsp.md).
+
+## Applying changes
+
+Config is read **only at startup**:
+
+```bash
+./scripts/activate.sh && restart opencode
+```
+
+The installer validates JSON before installing and backs up the previous config.

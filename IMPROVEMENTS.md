@@ -1,0 +1,57 @@
+# Improvement Log
+
+Append-only record of harness upgrades: what was added, why, and the public source each change is grounded in. New additions should follow the evaluation loop in [docs/evaluation.md](docs/evaluation.md) before being declared done.
+
+Sources: [obra/superpowers](https://github.com/obra/superpowers) (skill methodology), [Invariant/Snyk mcp-scan](https://github.com/invariantlabs-ai/mcp-scan) (MCP security), [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (attention budget, compaction/clearing/memory triad), opencode plugin docs.
+
+---
+
+## 2026-08-23 — Discipline, security, and measurement pass
+
+### Skills added (2)
+
+| Skill | What it adds | Source |
+|---|---|---|
+| `verification-before-completion` | Hard gate: no "done" claims without executed evidence (test/lint/build output pasted or file cited). Kills the #1 small-model failure: confident false completion. | superpowers |
+| `systematic-debugging` | 4-phase root-cause loop (reproduce → hypothesize → test minimally → fix cause); max 3 fix attempts then escalate. | superpowers |
+
+Why these two first: they target *correctness*, the axis where local 27Bs are weakest and where LSPs alone don't help (runtime behavior).
+
+### Agent added (1)
+
+| Agent | Role | Why |
+|---|---|---|
+| `skeptic` | Read-only red-team of a **plan** before implementation: failure modes, hidden assumptions, simpler alternatives. Temp 0.4. | The reviewer catches bad code; the skeptic kills bad plans before tokens are spent on them. |
+
+### Commands added (2)
+
+| Command | Function |
+|---|---|
+| `/doctor` | One-shot health check: MCP servers responding, LSP binaries present, model server reachable, config `limit.context` ≤ real context, backup count, key-file permissions. Automates replicate.md verification. |
+| `/review` | Invokes the `reviewer` subagent against the current working diff — post-edit review in one keystroke. |
+
+### Docs added (4)
+
+| Doc | Content |
+|---|---|
+| `docs/quantization.md` | The VRAM allocation strategy as a decision procedure (UD-Q6 / no offload / ≥72k ctx / spec-decode off / vision trade-off). Previously tribal knowledge. |
+| `docs/context-engineering.md` | The attention-budget model applied here: compaction vs tool-clearing vs memory triad, JIT retrieval, NOTES.md protocol, context-rot symptoms. |
+| `docs/security-hardening.md` | mcp-scan audits, tool pinning, prompt-injection surface map, secret-scan pre-commit, permission tightening ladder. |
+| `docs/evaluation.md` | How to A/B any harness change so tuning is measured, not vibes. |
+
+### Changed behavior
+
+- **MCP pinning policy**: `@latest` banned in hot paths; `scripts/pin-mcp.sh` resolves exact versions into the config.
+- **Session protocol**: structured note-taking (`NOTES.md` per long task) so compaction can't lose critical state — Anthropic's memory-tool pattern with plain files (added to token-efficiency skill).
+- **Memory MCP policy**: facts and decisions yes; secrets and large blobs no.
+
+### Deliberately NOT added (and why)
+
+- **More MCP servers** — each taxes every request; five is the ceiling until one earns removal.
+- **Vector RAG** — grep-first still wins at single-machine scale.
+- **Plugin hooks (.ts)** — powerful but unvetted code running inside every session; documented as an option, not installed by default.
+- **TDD-enforcement skill** — RED-GREEN-REFACTOR assumes a test suite; most of this workstation's work is pipelines/config/docs where it doesn't apply. Revisit if tested software becomes the norm.
+
+## Promotion rule for future additions
+
+An addition is "done" when: (a) it survived 7 days of real work, (b) it didn't measurably increase context pressure (`/compact` frequency unchanged), and (c) you can say in one sentence what failure it prevents. Record the verdict here.
