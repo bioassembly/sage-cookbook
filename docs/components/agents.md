@@ -14,7 +14,7 @@ opencode ships two built-in agents (`build` = edit-capable, `plan` = read-only p
 
 ## Why per-agent sampling
 
-Tool-calling needs determinism (malformed JSON breaks the loop); planning benefits from diversity. One global temperature serves neither. If you enable Qwen3 thinking mode, raise `build` to ~0.6/0.95 (Qwen3-recommended) — the current values assume it is off.
+Tool-calling needs determinism (malformed JSON breaks the loop); planning benefits from diversity. One global temperature serves neither. If you enable Qwen3.8 thinking mode, raise `build` to ~0.6/0.95 (Qwen3.8-recommended) — the current values assume it is off.
 
 ## The reviewer pattern
 

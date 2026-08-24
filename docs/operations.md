@@ -29,7 +29,7 @@ After exporting a GGUF, it appears on Studio's `:8888/v1` automatically. Update 
 
 ### Quant selection rule (RTX 3090, 24 GB)
 
-Highest quant that fits with **zero RAM offload** → all remaining VRAM becomes context (target ≥ 72k). Speculative decoding stays off (its VRAM buys more context instead). Vision layers off unless needed (~1 GB back); if a task needs vision, drop one quant step (Q6 → Q5). Example: Qwen3-27B → UD-Q6 (~22.9 GB) → 72–76k context.
+Highest quant that fits with **zero RAM offload** → all remaining VRAM becomes context (target ≥ 72k). Speculative decoding stays off (its VRAM buys more context instead). Vision layers off unless needed (~1 GB back); if a task needs vision, drop one quant step (Q6 → Q5). Example: Qwen3.8-27B → UD-Q6 (~22.9 GB) → 72–76k context.
 
 ## Deploying config/skill/agent changes
 

@@ -14,7 +14,7 @@
       },
       "models": {
         "qwen3-27b": {
-          "name": "Qwen 3.6 Local",
+          "name": "Qwen 3.8 Local",
           "tool_call": true,
           "temperature": true,
           "reasoning": false,

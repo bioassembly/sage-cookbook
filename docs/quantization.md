@@ -15,7 +15,7 @@ The governing principle: **quality-per-token beats token-count** — run the hig
    └─ if the task needs vision, drop the quant one step (Q6 → Q5) and re-run steps 2–3
 ```
 
-## Worked example: Qwen3-27B on RTX 3090
+## Worked example: Qwen3.8-27B on RTX 3090
 
 | Choice | Weights | Context achieved | Notes |
 |---|---|---|---|

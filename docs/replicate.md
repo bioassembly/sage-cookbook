@@ -75,7 +75,7 @@ Apply conservative power limits before heavy inference/training (script in this 
 Serve through **Unsloth Studio**:
 
 1. Install [Unsloth Studio](https://docs.unsloth.ai) and start its local server (`unsloth start`). It launches its own llama-server and exposes an OpenAI-compatible API on `http://localhost:8888/v1`.
-2. Download/load a GGUF through Studio (tested: Qwen3-27B, Q4_K_M-class quant).
+2. Download/load a GGUF through Studio (tested: Qwen3.8-27B, Q4_K_M-class quant).
 
 **Verify:**
 
@@ -139,6 +139,6 @@ Set these to match your hardware (see [components/opencode-config.md](components
 | uvx | 0.11.23 |
 | jq | 1.7 |
 | GPU/driver | RTX 3090, 24 GB |
-| Model | Qwen3-27B GGUF, ctx 262144 declared / verify against server |
+| Model | Qwen3.8-27B GGUF, ctx 262144 declared / verify against server |
 
 Newer versions almost certainly work; if something breaks, diff against the pinned versions above.

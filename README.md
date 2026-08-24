@@ -1,8 +1,6 @@
 # sage-cookbook
 
-*Every sage has its cookbook.*
-
-Recipes for unlocking the full potential of a quantized model and the GPU you already own.
+Recipes for unlocking the full potential of the Qwen3.8-27B on an RTX 3090-class GPU.
 
 > *"I saw the angel in the marble and carved until I set him free."*
 > — Michelangelo
@@ -40,7 +38,7 @@ Everything here is declarative: config files, skill definitions, and idempotent 
   grep · LSPs · files                       └──────────┬──────────┘
        │                                               │
        ▼                                               ▼
-  your repos                                    Qwen3-27B GGUF
+  your repos                                    Qwen3.8-27B GGUF
   (context source)                              RTX 3090 · 24 GB
 ```
 
@@ -116,7 +114,7 @@ Details and evidence per component: [docs/architecture.md](docs/architecture.md)
 
 ## Provenance
 
-This documents a live deployment (RTX 3090 / Qwen3-27B GGUF / opencode 1.x). Versions current as of 2026-08; see [docs/replicate.md](docs/replicate.md) for the tested matrix.
+This documents a live deployment (RTX 3090 / Qwen3.8-27B GGUF / opencode 1.x). Versions current as of 2026-08; see [docs/replicate.md](docs/replicate.md) for the tested matrix.
 
 ## License
 
