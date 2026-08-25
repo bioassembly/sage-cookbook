@@ -12,8 +12,8 @@ Estimated time: 60–90 minutes (dominated by model download).
 |---|---|---|
 | OS | Linux (tested on Ubuntu) | macOS works for CPU-only; GPU scripts assume NVIDIA |
 | GPU | NVIDIA 24 GB (tested: RTX 3090) | Smaller GPUs: use smaller quant / context |
-| RAM | 32 GB | Model offload headroom |
-| Disk | 100 GB free | Model GGUFs are 15–20 GB each |
+| RAM | — | No minimum: the model runs fully in VRAM. Never offload layers to RAM — it drops throughput to ~2 tok/s |
+| Disk | 18–26 GB | Adjustable; almost all of it is the model GGUF itself |
 
 ## Stage 1 — System dependencies
 
@@ -75,7 +75,7 @@ Apply conservative power limits before heavy inference/training (script in this 
 Serve through **Unsloth Studio**:
 
 1. Install [Unsloth Studio](https://docs.unsloth.ai) and start its local server (`unsloth start`). It launches its own llama-server and exposes an OpenAI-compatible API on `http://localhost:8888/v1`.
-2. Download/load a GGUF through Studio (tested: Qwen3.8-27B, Q4_K_M-class quant).
+2. Download/load a GGUF through Studio (served & tested: Qwen3.8-27B **Q6_K** — the quant this cookbook runs on; see [quantization.md](quantization.md)). Load **all layers onto the GPU** — RAM offload works but is unusably slow (~2 tok/s).
 
 **Verify:**
 
@@ -139,6 +139,6 @@ Set these to match your hardware (see [components/opencode-config.md](components
 | uvx | 0.11.23 |
 | jq | 1.7 |
 | GPU/driver | RTX 3090, 24 GB |
-| Model | Qwen3.8-27B GGUF, ctx 262144 declared / verify against server |
+| Model | Qwen3.8-27B GGUF (Q6_K), ctx 262144 declared / verify against server |
 
 Newer versions almost certainly work; if something breaks, diff against the pinned versions above.

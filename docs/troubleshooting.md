@@ -13,7 +13,7 @@ Symptom → lever. Adjust in the staged config, re-run `scripts/activate.sh`, re
 | Repeated bad edits of same file | No verification feedback | Confirm LSP servers installed and attached (`lsp: true`, binaries in `~/.local/bin`) |
 | Config changes have no effect | opencode reads config only at startup | Quit and restart opencode after `activate.sh` |
 | MCP tools missing from session | Server failed to start (npx/uvx fetch issue) | Run its command manually to see the error; check network for first-time npx downloads |
-| Model fails to load / OOM in Studio | Context or quant too large for 24 GB VRAM | Lower the context size in Studio, or use a smaller quant (Q4_K_M-class) |
+| Model fails to load / OOM in Studio | Context or quant too large for 24 GB VRAM | Lower the context size in Studio, or drop one quant step (UD-Q6 → Q5). Never free VRAM by offloading layers to RAM — throughput collapses to ~2 tok/s |
 
 ## Diagnostic order
 

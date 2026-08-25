@@ -12,7 +12,7 @@ Unsloth Studio proxy — http://localhost:8888/v1
 llama-server (~/.unsloth/llama.cpp/)
   │  (GGUF inference, KV cache, /v1 endpoints)
   ▼
-Qwen3.8-27B GGUF · RTX 3090 (24 GB) · full offload (-ngl 999)
+Qwen3.8-27B GGUF (Q6_K) · RTX 3090 (24 GB) · full GPU residency (-ngl 999, zero layers in RAM)
 ```
 
 This deployment serves through **Unsloth Studio only**: opencode → :8888 → llama-server. Fine-tuned models appear automatically after export — no config change beyond the model id.
