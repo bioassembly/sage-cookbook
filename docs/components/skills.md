@@ -4,7 +4,7 @@ A skill is a markdown instruction module (`SKILL.md` with YAML frontmatter: `nam
 
 Canonical copies live in [`reference/skills/`](../reference/skills/). Installed globally to `~/.config/opencode/skills/` by `scripts/activate.sh`.
 
-## The eleven skills
+## The thirteen skills
 
 | Skill | Purpose | Origin |
 |---|---|---|
@@ -19,6 +19,8 @@ Canonical copies live in [`reference/skills/`](../reference/skills/). Installed 
 | `statistical-data-visualization` | Viz correctness/bias checks for bioinformatics reports | acquired in-session |
 | `tool-installation` | conda/bioconda-first installs; avoid pip-on-new-Python failures | acquired in-session |
 | `pdf-inplace-editing` | Zero-layout-drift PDF editing/anonymization: content-stream byte swaps, raster re-lettering, pixel-diff verification (`pdf_edit.py`) | acquired in-session |
+| `skill-maker` | Author/edit/evaluate skills to best practice: research ladder, RED-GREEN-REFACTOR test loop, provenance registration | synthesized from anthropics/skills + obra/superpowers |
+| `github-repo-best-practices` | Repo + README audit/build standard: community health files, Diátaxis docs, AI/ML and bioinformatics overlays | synthesized from paperswithcode + nf-core specs |
 
 ## The provenance registry
 

@@ -1,5 +1,8 @@
 # sage-cookbook
 
+[![ci](https://github.com/bioassembly/sage-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/bioassembly/sage-cookbook/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Recipes for unlocking the full potential of the Qwen3.8-27B on an RTX 3090-class GPU.
 
 > *"I saw the angel in the marble and carved until I set him free."*
@@ -73,7 +76,7 @@ sage-cookbook/
 │   ├── AGENTS.md              ← global agent protocol, seeded into ~/.config/opencode
 │   ├── agents/                ← reviewer, bioinformatician, skeptic subagents
 │   ├── commands/              ← /gpu, /doctor, /review, /red-team commands
-│   └── skills/                ← 11 skills + REGISTRY.md
+│   └── skills/                ← 13 skills + REGISTRY.md
 └── scripts/
     ├── install-lsps.sh        ← idempotent language-server installer
     ├── gpu-prep.sh            ← apply RTX 3090 power limits before heavy work
@@ -116,6 +119,13 @@ Details and evidence per component: [docs/architecture.md](docs/architecture.md)
 ## Provenance
 
 This documents a live deployment (RTX 3090 / Qwen3.8-27B GGUF / opencode 1.x). Versions current as of 2026-08; see [docs/replicate.md](docs/replicate.md) for the tested matrix.
+
+## Community
+
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) — stage → activate → restart workflow and verification gates.
+- Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+- Security: [SECURITY.md](SECURITY.md) — private disclosure; never public issues.
+- Citation: [CITATION.cff](CITATION.cff).
 
 ## License
 

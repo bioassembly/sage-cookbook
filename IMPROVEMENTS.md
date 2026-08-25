@@ -78,3 +78,25 @@ Why these two first: they target *correctness*, the axis where local 27Bs are we
 ## Promotion rule for future additions
 
 An addition is "done" when: (a) it survived 7 days of real work, (b) it didn't measurably increase context pressure (`/compact` frequency unchanged), and (c) you can say in one sentence what failure it prevents. Record the verdict here.
+
+---
+
+## 2026-08-25 — Community standards + repo/skill authoring skills
+
+### Skills added (2)
+
+| Skill | What it adds | Source |
+|---|---|---|
+| `skill-maker` | Author/edit/evaluate skills to best practice: research ladder, RED-GREEN-REFACTOR test loop against observed failures, SDO descriptions, progressive disclosure, provenance registration. | [anthropics/skills](https://github.com/anthropics/skills) + [obra/superpowers](https://github.com/obra/superpowers) `writing-skills` |
+| `github-repo-best-practices` | Repo + README audit/build standard: community health files, README anatomy, Diátaxis docs, pinning hygiene; AI/ML overlay (ML Code Completeness Checklist) and bioinformatics overlay (nf-core patterns). | [paperswithcode/releasing-research-code](https://github.com/paperswithcode/releasing-research-code), [nf-core specifications](https://nf-co.re/docs/specifications/overview), GitHub community standards |
+
+### Repo brought to community-standards checklist
+
+- Added `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CITATION.cff`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/config.yml` — the files the checklist requires that were missing.
+- README: added truthful CI + license badges and a Community section linking the new files.
+- Skill count 11 → 13 updated across README, `docs/architecture.md`, `docs/components/skills.md`; both skills registered in `reference/skills/REGISTRY.md` and mirrored from `harness/skills/`.
+
+### Deliberately NOT changed
+
+- No CHANGELOG.md: append-only IMPROVEMENTS.md already serves that role (keeping both would duplicate).
+- GitHub repo description/topics not set programmatically (`gh` CLI absent) — set manually in repo Settings → General.
