@@ -71,11 +71,12 @@ sage-cookbook/
 │       ├── skills.md          ← the skills + provenance registry pattern
 │       ├── agents.md          ← subagents & per-agent sampling
 │       └── opencode-config.md ← annotated reference of every config choice
+├── evals/                      ← frozen eval cases + run protocol (feeds docs/evaluation.md)
 ├── reference/                 ← canonical copies of everything installed
 │   ├── opencode.template.json ← sanitized config (__UNSLOTH_API_KEY__ placeholder)
 │   ├── AGENTS.md              ← global agent protocol, seeded into ~/.config/opencode
 │   ├── agents/                ← reviewer, bioinformatician, skeptic subagents
-│   ├── commands/              ← /gpu, /doctor, /review, /red-team commands
+│   ├── commands/              ← /gpu, /checkpoint, /doctor, /review, /red-team commands
 │   └── skills/                ← 13 skills + REGISTRY.md
 └── scripts/
     ├── install-lsps.sh        ← idempotent language-server installer

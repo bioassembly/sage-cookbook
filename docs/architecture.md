@@ -51,7 +51,7 @@ Uncapped tool dumps silently eat the window until the model "forgets" AGENTS.md 
 |---|---|---|
 | **Subagents** | Separate system prompts + sampling + permissions | `reviewer` (read-only), `bioinformatician` (nf-core conventions); built-in `build`/`plan` retuned |
 | **Skills** | On-demand instruction modules loaded by keyword match | 13 skills (see [components/skills.md](components/skills.md)) |
-| **Commands** | User-invoked prompt macros | `/gpu` status check |
+| **Commands** | User-invoked prompt macros | `/gpu` status · `/checkpoint` task state → NOTES.md |
 
 Sampling is per-agent because tasks differ: review wants determinism (temp 0.2), planning wants a little latitude (0.4). Values in [components/agents.md](components/agents.md).
 

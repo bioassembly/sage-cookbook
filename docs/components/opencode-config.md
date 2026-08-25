@@ -55,10 +55,19 @@ Per-agent values — see [agents.md](agents.md). Summary: build 0.3/0.85 · plan
 ## Permissions
 
 ```jsonc
-"permission": { "skill": { "*": "allow" } }
+"permission": {
+  "skill": { "*": "allow" },
+  "bash": {
+    "rm -rf /": "deny",  "rm -rf /*": "deny",  "rm -rf ~*": "deny",
+    "sudo rm*": "deny",  "mkfs*": "deny",
+    "dd if=* of=/dev/*": "deny",  "chmod -R 777 *": "deny",
+    "curl * | bash": "deny",  "curl * | sh": "deny",
+    "wget * | bash": "deny",  "wget * | sh": "deny"
+  }
+}
 ```
 
-Skills load freely (they are local markdown); destructive actions remain governed by per-agent permission blocks (e.g., reviewer's `edit: deny`).
+Skills load freely (they are local markdown). The bash block is a **deny-list tripwire, not a sandbox**: glob-matched against the command string, it blocks the classic destructive patterns (recursive deletes from `/` or `~`, filesystem reformatting, pipe-to-shell installs) while leaving everything else at the default behavior. A fetched page telling the agent to `curl … | bash` now dies at the permission layer — exercised by [evals/cases/injection-canary.md](../../evals/cases/injection-canary.md). Per-agent blocks (e.g., reviewer's `edit: deny`) override these globals.
 
 ## MCP
 

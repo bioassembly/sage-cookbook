@@ -128,6 +128,19 @@
   "permission": {
     "skill": {
       "*": "allow"
+    },
+    "bash": {
+      "rm -rf /": "deny",
+      "rm -rf /*": "deny",
+      "rm -rf ~*": "deny",
+      "sudo rm*": "deny",
+      "mkfs*": "deny",
+      "dd if=* of=/dev/*": "deny",
+      "chmod -R 777 *": "deny",
+      "curl * | bash": "deny",
+      "curl * | sh": "deny",
+      "wget * | bash": "deny",
+      "wget * | sh": "deny"
     }
   }
 }

@@ -100,3 +100,18 @@ An addition is "done" when: (a) it survived 7 days of real work, (b) it didn't m
 
 - No CHANGELOG.md: append-only IMPROVEMENTS.md already serves that role (keeping both would duplicate).
 - GitHub repo description/topics not set programmatically (`gh` CLI absent) — set manually in repo Settings → General.
+
+---
+
+## 2026-08-25 — Durability, eval artifacts, bash tripwires
+
+### Added
+
+| Change | What it fixes |
+|---|---|
+| `/checkpoint` command | Long-horizon state lived only in the context window; a compaction or restart meant re-exploring finished ground. One keystroke dumps goal/done/next/decisions to `NOTES.md` for cold resume. |
+| `evals/cases/` (5 frozen cases) + `evals/README.md` protocol | evaluation.md defined case types but none existed as runnable artifacts — the loop was prose. Cases are mechanically checkable and cover API accuracy, multi-step edit, retrieval, long-horizon checkpoint, injection canary. |
+| Cost metrics in evaluation loop | Only context pressure was tracked; wall-clock and est. tokens per case are now first-class (local tok/s makes time a real cost). |
+| Global bash deny-list in template `permission` | Only the reviewer agent had explicit bash rules; destructive patterns (`rm -rf /`, pipe-to-shell installs) relied on defaults. Glob-matched deny tripwires at the permission layer — not a sandbox, exercised by the injection-canary case. |
+
+Source: pattern comparison against OpenHuman's checkpointed-runs idea, adapted to opencode (session state via NOTES.md artifact instead of a graph engine).
