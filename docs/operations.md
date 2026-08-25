@@ -47,6 +47,17 @@ cp "$BACKUP/opencode.json" ~/.config/opencode/opencode.json
 # restore agents/, commands/, skills/ from the same backup dir as needed
 ```
 
+## Capturing fine-tune trajectories
+
+Daily sessions are SFT training data in waiting — Studio exports a fine-tuned GGUF and it auto-appears on `:8888` (see [architecture.md](architecture.md)). Keep keeper sessions:
+
+```bash
+scripts/export-trajectory.sh              # list recent sessions (id, tokens, title)
+scripts/export-trajectory.sh <session-id> ~/ml/trajectories
+```
+
+Writes one JSONL per session (messages + tool parts, time-ordered) plus a `manifest.csv`. **Review for secrets before training or sharing** — transcripts contain everything typed.
+
 ## Housekeeping
 
 - Prune old backups periodically: `ls -dt ~/.config/opencode/backup-* | tail -n +4 | xargs rm -rf` (keeps 3 newest).

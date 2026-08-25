@@ -115,3 +115,22 @@ An addition is "done" when: (a) it survived 7 days of real work, (b) it didn't m
 | Global bash deny-list in template `permission` | Only the reviewer agent had explicit bash rules; destructive patterns (`rm -rf /`, pipe-to-shell installs) relied on defaults. Glob-matched deny tripwires at the permission layer — not a sandbox, exercised by the injection-canary case. |
 
 Source: pattern comparison against OpenHuman's checkpointed-runs idea, adapted to opencode (session state via NOTES.md artifact instead of a graph engine).
+
+---
+
+## 2026-08-25 — Learning loop + trajectory capture (Hermes-pattern sweep)
+
+Second research pass mined NousResearch/hermes-agent, deepseek-ai/deepseek-harness, OpenHands V1 SDK, obra/superpowers, anthropics/skills, Claude Code hooks/plugins docs, spec-kit, BMAD-METHOD, compound-engineering. Runtime-level machinery (graph engines, event buses, plugin kernels) rejected as unstageable; the following survived the config-only filter.
+
+### Added
+
+| Change | What it fixes | Source |
+|---|---|---|
+| Post-task distillation rule (agentic-coding skill + reference/AGENTS.md) | Self-improvement loop only fired at session start; now complex/recovered tasks propose SKILL.md diffs while failures are fresh | hermes-agent closed learning loop |
+| `.state/SKILL-GAPS.md` demand log | Skill authoring was supply-side guesswork; failed skill searches now accumulate as (trigger, missing-capability) lines for triage | superpowers gap tracking |
+| Memory-flush-before-compaction rule | Prune-compaction deletes old tool results; durable facts now escape to memory MCP first | hermes-agent memory nudges |
+| `scripts/export-trajectory.sh` | Sessions were locked in opencode.db; now exportable as JSONL + manifest for the Studio fine-tune→serve loop | hermes-agent trajectory tooling |
+
+### Deliberately NOT changed
+
+- Ralph loop, heartbeat timers, handoff-instead-of-compaction, orchestrator quarantine agent, worktree-per-task, converge audit: evaluated and parked — see research notes; several await owner pick for next round.

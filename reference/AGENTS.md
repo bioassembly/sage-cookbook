@@ -14,6 +14,14 @@ On session start, and before every non-trivial task:
 3. **Write** a `SKILL.md` into the skills directory: name matches its folder exactly, description carries trigger keywords (<120 chars), under 80 lines, every line changes behavior.
 4. **Announce** `[SKILL ADDED: <name>]` and apply the new skill to the current task at once.
 
+## Post-task learning loop
+
+After any task that took >10 tool calls or recovered from a failure:
+
+1. **Distill** — propose a SKILL.md diff + REGISTRY.md entry for the procedure; surface for vetting, never self-register.
+2. **Log gaps** — needed a procedure no skill covered? Append `<trigger> — <missing capability>` to `.state/SKILL-GAPS.md`.
+3. **Flush memory** — before session end or on a compaction warning, write durable facts/decisions to memory MCP; compaction prunes everything else.
+
 ## Hard rules
 
 - Tight responses: no padding, no preamble/postamble, answer in as few lines as the question allows.

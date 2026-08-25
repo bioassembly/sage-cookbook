@@ -35,3 +35,9 @@ Task: "add a --dry-run flag to deploy.sh".
 ## Definition of done
 
 Code compiles/lints/tests pass + you stated what you changed and what you verified. No summary padding beyond that.
+
+## Learning loop (after the task, while failures are fresh)
+
+1. **Distill**: any task that took >10 tool calls, or hit a failure you recovered from → propose a SKILL.md diff capturing the procedure + a REGISTRY.md entry. Surface it for vetting; never register your own proposal unreviewed.
+2. **Log gaps**: you wanted a procedure but no registered skill covered it (or one misfired) → append one line to `.state/SKILL-GAPS.md`: `<trigger> — <missing capability>`. Demand-side signal drives what gets authored next.
+3. **Flush memory**: before ending a session, or as soon as a compaction warning appears — write durable facts and decisions to memory MCP. Compaction prunes tool results; anything not in memory MCP or NOTES.md will not survive it.
